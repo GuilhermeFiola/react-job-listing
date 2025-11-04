@@ -10,6 +10,7 @@ import JobsPage from "./pages/JobsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import JobPage, { jobLoader } from "./pages/JobPage";
 import AddJobPage from "./pages/AddJobPage";
+import EditJobPage from "./pages/EditJobPage";
 
 function App() {
 	const addJob = async (newJob) => {
@@ -19,6 +20,17 @@ function App() {
 				"Content-Type": "application/json",
 			},
 			body: JSON.stringify(newJob),
+		});
+		return;
+	};
+
+	const updateJob = async (updatedJob) => {
+		const res = await fetch(`/api/jobs/${updatedJob.id}`, {
+			method: "PUT",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(updatedJob),
 		});
 		return;
 	};
@@ -35,6 +47,11 @@ function App() {
 			<Route path='/' element={<MainLayout />}>
 				<Route index element={<HomePage />} />
 				<Route path='/jobs' element={<JobsPage />} />
+				<Route
+					path='/edit-job/:id'
+					element={<EditJobPage updateJobSubmit={updateJob} />}
+					loader={jobLoader}
+				/>
 				<Route
 					path='/job/:id'
 					element={<JobPage deleteJob={deleteJob} />}
